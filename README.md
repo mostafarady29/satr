@@ -8,9 +8,9 @@
 ![SQLite](https://img.shields.io/badge/SQLite-node%3Asqlite-1a1740?style=flat-square&logo=sqlite&logoColor=white)
 ![REST API](https://img.shields.io/badge/REST-JSON-4f46e5?style=flat-square)
 ![Zero dependencies](https://img.shields.io/badge/dependencies-0-334155?style=flat-square)
-[![Live Demo](https://img.shields.io/badge/Live_Demo-online-059669?style=flat-square&logo=render&logoColor=white)](https://satr.onrender.com)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-online-059669?style=flat-square&logo=render&logoColor=white)](https://satr-w4dq.onrender.com)
 
-**المعاينة الحية:** <https://satr.onrender.com>
+**المعاينة الحية:** <https://satr-w4dq.onrender.com>
 
 ![درس تنسيق النصوص في سطر](docs/screenshots/01-lesson.jpg)
 
