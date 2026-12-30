@@ -1,0 +1,42 @@
+<!doctype html><html lang=ar dir=rtl><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>سطر | مختبر الويب</title>
+<meta name="description" content="سطر — مختبر تطوير الويب: دروس تفاعلية في HTML وCSS وJavaScript مع اختبارات وحفظ التقدم.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10121c;color:#f5f4ff;font:16px/1.8 Tahoma,Arial}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}header{border-bottom:1px solid #303345;padding:15px 6%}header strong{font:bold 30px Arial}em{color:#ab96ff;font:bold 24px monospace}small{color:#adafc7}main{display:grid;grid-template-columns:280px 1fr;gap:28px;max-width:1260px;margin:auto;padding:32px 5%}article,aside{background:#1b1e2d;border:1px solid #303449;border-radius:20px;padding:24px}aside{align-self:start;padding:20px}button{background:transparent;color:inherit;cursor:pointer;font:inherit;border:1px solid #393d51;border-radius:12px;padding:12px;text-align:right}button:hover,.selected{border-color:#b39dff;background:#352f54}button:disabled{opacity:.5;cursor:default}#list button{width:100%;margin-top:9px;display:flex;align-items:center;gap:10px;font-size:14px}i{font:14px monospace;color:#c5b7ff}h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(23px,3vw,34px);line-height:1.35}h2{font-size:19px}p{color:#c6c7d7}progress{width:100%;accent-color:#b09aff;height:9px}.hero{background:#c2b3ff;color:#201933;padding:25px;border-radius:20px;position:relative;overflow:hidden;margin-bottom:18px}.hero div{z-index:1;max-width:70%}.hero span{display:inline-block;font:bold 13px monospace;margin-bottom:14px}.hero svg{width:32%;max-height:160px}.hero h1{margin:0}pre{background:#11131f;border-radius:14px;overflow:auto;padding:20px;line-height:1.8;color:#8ee9cd;border:1px solid #303449;font-size:16px}pre:before{content:'●  ●  ●';color:#8372cd;font-size:12px;display:block;margin-bottom:14px}#choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}#choices button{text-align:center;overflow-wrap:anywhere}.cta{background:#ad96ff;border:none;color:#18152a;font-weight:bold;padding:11px 22px}.cta:hover{background:#d2c4ff}#note{color:#80e7bc;font-size:14px}section{min-width:0}footer{margin-top:20px}#hint{font-size:14px;color:#ffcb98;margin-top:12px}summary{cursor:pointer;color:#c2b3ff}details{margin-top:16px} @media(max-width:800px){main{display:flex;flex-direction:column;padding:15px;gap:15px}aside{width:100%}#list{display:flex;overflow:auto;gap:8px}#list button{white-space:nowrap}article{padding:16px}.hero{padding:18px}#choices{grid-template-columns:1fr}footer{flex-wrap:wrap}}
+</style>
+<header><strong><em dir=ltr>&lt;/&gt;</em> سطر</strong><small>مختبر تطوير الويب</small><span id=percent></span></header>
+<main><aside><h2>أساسيات الويب</h2><div class=row><small id=count></small><i>6 LABS</i></div><progress id=bar max=6></progress><div id=list></div></aside>
+<section><div class="hero row"><div><span id=badge dir=ltr></span><h1 id=title></h1></div>
+<svg viewBox="0 0 200 155"><g fill="none" stroke="#6747c7" stroke-width="1.5" transform="rotate(-25 100 76)"><ellipse cx="100" cy="76" rx="97" ry="44"/><ellipse cx="100" cy="76" rx="87" ry="37"/><ellipse cx="100" cy="76" rx="76" ry="30"/></g><g transform="rotate(10 100 76)"><rect x="49" y="26" width="104" height="104" rx="24" fill="#7954de"/><rect x="43" y="19" width="104" height="104" rx="24" fill="#201933"/><path d="M75 55L59 71L75 87M115 55L131 71L115 87M101 45L89 97" fill="none" stroke="#baffcc" stroke-width="7" stroke-linecap="round"/></g><circle cx="170" cy="29" r="10" fill="#baffcc"/></svg></div>
+<article><p id=body></p><pre dir=ltr id=code></pre><h2 id=question></h2><div id=choices></div><div id=hint></div><footer class=row><span id=note aria-live=polite></span><button class=cta id=action onclick="check()">تحقق من الإجابة</button></footer></article></section></main>
+<script>
+const lessons=[
+['HTML','ابنِ أول صفحة','وسم h1 يحدد العنوان الرئيسي، ووسم p يضع النص في فقرة. المتصفح يفهم وظيفة كل عنصر من الوسم المستخدم.','<h1>My first page</h1>\n<p>Hello, web!</p>','أي وسم يحدد العنوان الرئيسي؟',['<p>','<h1>','<span>'],'العناوين تبدأ بحرف h يليها رقم المستوى.'],
+['HTML','اربط الصفحات','الرابط يجمع بين نص يراه الزائر وعنوان ينتقل إليه عند الضغط. يوضع العنوان في خاصية داخل وسم الفتح.','<a href="/lessons">Lessons</a>','أي خاصية تحدد وجهة الرابط؟',['src','class','href'],'ابحث عن الخاصية المكتوب بجوارها مسار الدروس.'],
+['CSS','نسّق النصوص','النقطة قبل الاسم تختار عناصر لها نفس الفئة. يمكنك تحديد لون النص والخلفية بشكل مستقل.','.card {\n  color: navy;\n  background: white;\n}','ما لون النص داخل البطاقة؟',['كحلي','أبيض','أسود'],'خاصية color تتحكم في لون الحروف.'],
+['CSS','رتّب العناصر','توزّع شبكة CSS المساحة المتاحة على أعمدة. كل وحدة fr تمثل حصة من المساحة المتبقية.','.grid {\n  display: grid;\n  grid-template-columns: 1fr 2fr;\n}','كم عمودًا في الشبكة؟',['واحد','اثنان','ثلاثة'],'عدّ القيم المنفصلة في تعريف الأعمدة.'],
+['JavaScript','احسب قيمة الطلب','يحتفظ المتغير بقيمة يمكن استخدامها في عملية حسابية. تُنفذ عملية الضرب قبل الجمع.','const price = 30;\nconst total = price * 3 + 5;\nconsole.log(total);','ما القيمة المطبوعة؟',['95','105','240'],'اضرب السعر في الكمية ثم أضف 5.'],
+['JavaScript','فلتر النتائج','تعيد filter مصفوفة جديدة تضم العناصر التي تحقق الشرط فقط. لا يتغير ترتيب العناصر المختارة.','const scores = [8, 4, 10, 5];\nconst pass = scores.filter(n => n > 5);','أي مصفوفة تحقق الشرط؟',['[8, 10, 5]','[4, 5]','[8, 10]'],'القيمة 5 تساوي الحد ولا تتجاوزه.']]
+let done=[],idx=0,choice=-1,passed=false
+const $=id=>document.getElementById(id)
+function openLesson(i){
+idx=i;choice=-1;passed=false
+const [tag,title,body,code,question,opts]=lessons[i]
+$('badge').textContent=tag+'  /  0'+(i+1)
+for(let [id,v] of Object.entries({title,body,code,question}))$(id).textContent=v
+$('count').textContent=done.length+' من 6 دروس مكتملة'
+$('percent').textContent=Math.round(done.length/6*100)+'%'
+$('bar').value=done.length
+$('list').innerHTML=lessons.map((l,j)=>'<button class="'+(i===j?'selected':'')+'" onclick="openLesson('+j+')"><i>'+(done.includes(j)?'✓':'0'+(j+1))+'</i>'+l[1]+'</button>').join('')
+$('choices').replaceChildren()
+opts.forEach((v,j)=>{let b=document.createElement('button');b.textContent=v;b.dir='auto';b.onclick=()=>{if(passed)return;choice=j;for(let x of $('choices').children)x.className='';b.className='selected';$('action').disabled=false;$('hint').textContent=''};$('choices').append(b)})
+$('hint').textContent='';$('note').textContent=done.includes(i)?'سبق إتمام الدرس':'اختر إجابة واحدة';$('action').disabled=true;$('action').textContent='تحقق من الإجابة'
+}
+async function check(){
+if(passed)return openLesson(done.length===6?(idx+1)%6:lessons.findIndex((l,i)=>!done.includes(i)))
+let id=idx,ans=choice;$('action').disabled=true
+try{let r=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,answer:ans})});if(!r.ok)throw Error();let data=await r.json();if(id!==idx)return
+if(data.wrong){$('hint').textContent='جرّب تاني. '+lessons[id][6];return}
+done=data.done;openLesson(id);passed=true;$('choices').children[ans].className='selected';$('note').textContent=done.length===6?'أتممت المسار بالكامل ✓':'إجابة صحيحة ✓ تم حفظ تقدمك';$('action').textContent=done.length===6?'مراجعة الدروس':'الدرس التالي';$('action').disabled=false
+}catch{$('hint').textContent='تعذر حفظ الإجابة، حاول مرة أخرى';$('action').disabled=false}}
+fetch('/api').then(r=>r.json()).then(data=>{done=data.done;openLesson(Math.max(0,lessons.findIndex((l,i)=>!done.includes(i))))}).catch(()=>$('hint').textContent='شغّل Satr.cmd لفتح المنصة')
+</script></html>

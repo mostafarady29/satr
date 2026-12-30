@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: satr
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: 24.24.0
+      - key: TZ
+        value: Africa/Cairo
